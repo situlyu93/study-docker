@@ -11,6 +11,7 @@
   - 従って、ホスト側(Physical Host側)にアクセスし、コンテナと繋げてもらう必要がある。
   - ホスト側のポートをコンテナと繋ぐ必要があり、上記のコマンドの中に指定しなければならない。
 
+```mermaid
 flowchart LR
     PC["ユーザのPC<br/>ブラウザ<br/>localhost:8080"]
 
@@ -23,6 +24,7 @@ flowchart LR
 
     PC -. "localhost:8080 にアクセス" .-> D
     D -. "× -p 8080:80 が無いため届かない" .-> A
+```
 
 ## 今回使うコマンド
 - `docker run  --name apa000ex1 -d -p 8080:80 httpd`
