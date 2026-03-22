@@ -1,11 +1,11 @@
 ## 2026/03/22
-**apatch**用のコンテナを作成 + 起動 + 削除する ↓
+**apache**用のコンテナを作成 + 起動 + 削除する ↓
 
 ### 使用するコマンド
 - `docker run  --name apa000ex1 -d httpd`
   - --name apa000ex1 : apa000ex1 という名前のコンテナを作成する
   - -d : バックグラウンドで実行する(実務でよく使っているのは`-i`(対話モード))
-  - httpd : Apatchのイメージ名。バージョン指定していないので最新版(latest)が使用される
+  - httpd : Apache のイメージ名。バージョン指定していないので最新版(latest)が使用される
 
 - `docker ps`
   - 稼働しているコンテナを一覧で表示してくれるコマンド
@@ -23,7 +23,7 @@
     - コンテナ名が停止状態(Exited)でない限り、このコマンドは通らないため `docker rm -f <コンテナ名>`をするか、上記の `stop` コマンドで停止させる
 
 ---
-- Apatchイメージをpullし、apa000ex1コンテナを起動しよう
+- Apache イメージをpullし、apa000ex1コンテナを起動しよう
 
 ```bash
 > docker run  --name apa000ex1 -d httpd
@@ -46,7 +46,7 @@
   Unable to find image 'httpd:latest' locally
 ```
 
-- 正しく「Apatchコンテナ(httpdコンテナ)が起動できているか確認！！(STATUS = up で起動)
+- 正しく「Apache コンテナ(httpdコンテナ)が起動できているか確認！！(STATUS = up で起動)
 ```bash
 > docker ps
   CONTAINER ID   IMAGE     COMMAND              CREATED          STATUS          PORTS     NAMES
