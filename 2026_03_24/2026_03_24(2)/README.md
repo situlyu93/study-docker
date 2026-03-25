@@ -122,3 +122,12 @@ docker run --name <コンテナ名> -dit --net=<ネットワーク名> -p <ポ�
 > docker network rm wordpress000net1
 > docker network ls
 ```
+
+## メモ
+### なぜMySQLコンテナを先に立てる必要があるのか
+- WordPressコンテナが先に立ち上がっても、接続先の MySQL が起動していないと、DB接続に失敗するから。
+  - WordPress側から見たら、「WORDPRESS_DB_HOST」や「WORDPRESS_DB_NAME」ってなに？？ってなる！
+
+### WordPressの環境変数「WORDPRESS_DB_NAME」などの環境変数は自由なものでいいのか
+- Wordpress側が「この値(WORDPRESS_DB_NAME)を設定してね」と決めているため、一言一句間違えてはいけない
+  - https://hub.docker.com/_/wordpress#:~:text=The%20following%20environment%20variables%20are%20also%20honored%20for%20configuring%20your%20WordPress%20instance
