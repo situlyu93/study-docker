@@ -1,0 +1,37 @@
+version: "3"
+services:
+  mysql000ex1:
+    image: mysql:5.7
+    networks:
+      - wordpress000net1
+    volumes:
+      - mysql000vol1:/var/lib/mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: myrootpass
+      MYSQL_DATABASE: wordpress000db1
+      MYSQL_USER: wordpress000kun
+      MYSQL_PASSWORD: wkunpass
+  
+  wordpress000ex1:
+    image: wordpress
+    networks:
+      - wordpress000net1
+    volumes:
+      - wordpress000vol1:/var/www/html
+    ports:
+      - 8085:80
+    restart: always
+    environment:
+      WORDPRESS_DB_HOST: mysql000ex1
+      WORDPRESS_DB_NAME: wordpress000db1
+      WORDPRESS_DB_USER: wordpress000kun
+      WORDPRESS_DB_PASSWORD: wkunpass
+
+networks:
+  wordpress000net1:
+volumes:
+  mysql000vol1:
+  wordpress000vol1:
+
+      
